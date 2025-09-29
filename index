@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abimanyu Okysaputra Rachman — Software Engineer</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto+Mono:wght@300;400;600&display=swap"
+      rel="stylesheet" />
+
+    <style>
+      :root {
+        --accent: #9aa6b2;
+        --accent-2: #c7d2da;
+        --highlight: #d96a1a;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .skill-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      /* GLOBAL TRANSITION FOR THEME */
+      .theme-transition * {
+        transition: background-color 0.55s ease, color 0.55s ease,
+          border-color 0.45s ease, fill 0.45s ease;
+      }
+
+      /* page load fade */
+      body {
+        opacity: 0;
+        animation: pageFade 0.9s ease forwards 0.05s;
+      }
+      @keyframes pageFade {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* reveal slide-up */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        will-change: transform, opacity;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      /* content scale effect on toggle */
+      .fade-scale {
+        transition: transform 0.36s ease, opacity 0.36s ease;
+        transform-origin: center;
+      }
+      .fade-scale-enter {
+        transform: scale(0.985);
+        opacity: 0.92;
+      }
+
+      /* icon animation */
+      .icon-rotate {
+        transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1),
+          opacity 0.4s ease;
+      }
+      .icon-hidden {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+        position: absolute;
+      }
+      .icon-visible {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+        position: relative;
+      }
+
+      /* glow background layers */
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+      .glow-sun {
+        background: radial-gradient(
+          circle at 20% 30%,
+          rgba(255, 223, 120, 0.55),
+          rgba(255, 200, 120, 0.12) 25%,
+          transparent 45%
+        );
+        transition: opacity 0.6s ease-out;
+      }
+      .glow-moon {
+        background: radial-gradient(
+          circle at 80% 70%,
+          rgba(120, 180, 255, 0.38),
+          rgba(80, 120, 220, 0.08) 35%,
+          transparent 60%
+        );
+        transition: opacity 1.2s ease-in-out;
+      }
+      .glow-show {
+        opacity: 1;
+      }
+
+      /* project card hover tilt */
+      .card-tilt {
+        transform-style: preserve-3d;
+        transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1),
+          box-shadow 320ms;
+        will-change: transform, box-shadow;
+      }
+      .card-tilt:hover {
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+        transform: translateY(-6px) rotateX(6deg) rotateY(-6deg) scale(1.01);
+      }
+
+      /* small polish */
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .mono {
+        font-family: "Roboto Mono", monospace;
+      }
+      .logo-anim {
+        transform-origin: center;
+        transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 theme-transition">
+    <!-- Background glow layers -->
+    <div id="glowSun" class="bg-glow glow-sun"></div>
+    <div id="glowMoon" class="bg-glow glow-moon"></div>
+
+    <div class="max-w-5xl mx-auto p-6">
+      <!-- Header -->
+      <header
+        class="flex flex-col sm:flex-row items-center sm:justify-between gap-4 py-4">
+        <!-- Kiri: Logo + Nama & Role -->
+        <div
+          class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <!-- Animated SVG logo -->
+          <div
+            id="logo"
+            class="w-14 h-14 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-gray-100/20 to-gray-200/5 border border-white/5 flex items-center justify-center shadow-sm">
+            <svg
+              class="logo-anim w-10 h-10"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden>
+              <rect
+                x="4"
+                y="4"
+                width="40"
+                height="40"
+                rx="8"
+                stroke="currentColor"
+                stroke-opacity="0.08" />
+              <g
+                transform="translate(8,8)"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.95">
+                <path
+                  d="M4 16 L16 4 L28 16"
+                  stroke="currentColor"
+                  stroke-opacity="0.9" />
+                <path
+                  d="M8 16 L8 28 L20 16"
+                  stroke="currentColor"
+                  stroke-opacity="0.7" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Nama & Role -->
+          <div class="text-center sm:text-left">
+            <div id="ownerName" class="text-lg font-semibold truncate">
+              Abimanyu Okysaputra Rachman
+            </div>
+            <div
+              id="ownerRole"
+              class="text-sm text-gray-600 dark:text-gray-300 mono">
+              Software Engineer • IT Business Analyst
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Lokasi + Theme Toggle -->
+        <div
+          class="flex items-center gap-3 mt-2 sm:mt-0 w-full sm:w-auto justify-center sm:justify-end">
+          <div
+            id="locationChip"
+            class="mono text-sm text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full bg-white/5 border border-white/3">
+            Depok, ID
+          </div>
+
+          <!-- Theme toggle -->
+          <button
+            id="themeToggle"
+            class="relative w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center p-2 shadow-sm"
+            aria-label="Toggle theme">
+            <!-- Sun -->
+            <svg
+              id="sunIcon"
+              class="icon-rotate icon-hidden w-6 h-6 text-yellow-500"
+              fill="currentColor"
+              viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </g>
+            </svg>
+
+            <!-- Moon -->
+            <svg
+              id="moonIcon"
+              class="icon-rotate icon-visible w-6 h-6 text-gray-800 dark:text-gray-200"
+              fill="currentColor"
+              viewBox="0 0 20 20">
+              <path
+                d="M17.293 13.293a8 8 0 01-10.586-10.586 1 1 0 00-1.32-1.497A10 10 0 1018.79 14.613a1 1 0 00-1.497-1.32z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left column -->
+        <aside class="lg:col-span-1 space-y-4">
+          <div
+            class="bg-gradient-to-b from-white/3 to-black/2 rounded-xl p-4 border border-white/5 card-tilt reveal">
+            <div
+              class="relative w-full h-40 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800">
+              <div
+                class="w-full h-40 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 mono"
+                id="avatar">
+                <!-- avatar generated -->
+              </div>
+              <!-- Kotak kecil foto -->
+              <div
+                id="avatarMini"
+                class="absolute bottom-2 left-2 w-20 h-20 rounded-xl bg-white/5 border border-white/5 shadow-sm flex items-center justify-center overflow-hidden cursor-pointer transform scale-105 transition-transform duration-700 hover:scale-110">
+                <img
+                  src="https://media.licdn.com/dms/image/v2/D5603AQFotAiqLpdCqA/profile-displayphoto-crop_800_800/B56ZkIBxEDHcAQ-/0/1756776306964?e=1761782400&v=beta&t=juOfwfjid0S66o-g8uJf0Ovko_zKHI8W2w4UHZtNV0g"
+                  alt="Abimanyu"
+                  class="w-full h-full object-cover rounded-xl transform scale-105 transition-transform duration-700 hover:scale-110" />
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <div class="font-semibold" id="ownerFull">
+                Abimanyu Okysaputra Rachman
+              </div>
+              <div
+                class="text-sm text-gray-600 dark:text-gray-300 mt-1"
+                id="ownerSubtitle">
+                Senior Software Engineer
+              </div>
+            </div>
+
+            <div id="contacts" class="mt-4 space-y-2"></div>
+
+            <div class="mt-4">
+              <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                Skills
+              </div>
+              <div id="skills" class="flex flex-wrap gap-4"></div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white/3 dark:bg-gray-800 rounded-xl p-4 border border-white/5 reveal card-tilt">
+            <h4 class="font-semibold">Quick facts</h4>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <div class="px-3 py-1 rounded-full bg-white/5 mono">
+                Years: <strong id="yearsExp">3</strong>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-white/5 mono">
+                Stack: <strong id="stackShort">Laravel · React · Python</strong>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-white/5 mono">
+                Open: Remote · Contract
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Overlay Zoom -->
+        <div
+          id="zoomOverlay"
+          class="fixed inset-0 bg-black/70 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+          <img
+            id="zoomImage"
+            src="#"
+            class="max-w-[90%] max-h-[90%] rounded-xl shadow-lg transform scale-90 transition-transform duration-300" />
+        </div>
+
+        <!-- Right column -->
+        <section class="lg:col-span-2 space-y-6">
+          <div
+            class="bg-white/3 dark:bg-gray-800 rounded-xl p-6 border border-white/5 reveal">
+            <!-- <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-2xl font-bold" id="heroTitle">
+                  Engineering systems that scale
+                </h2>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-300 mt-2"
+                  id="heroSub">
+                  Membangun layanan backend, pipeline data, dan automasi infra
+                  untuk produk yang butuh ketersediaan tinggi.
+                </p>
+              </div>
+            </div> -->
+
+            <div class="mt-4 flex gap-3">
+              <button
+                id="openProjects"
+                class="px-4 py-2 rounded-md bg-amber-500 text-black font-medium">
+                Lihat Proyek
+              </button>
+              <!-- <button
+                id="viewGithub"
+                class="px-4 py-2 rounded-md bg-amber-500 text-black font-medium">
+                Open GitHub
+              </button> -->
+              <button
+                id="contactBtn"
+                class="px-4 py-2 rounded-md border border-gray-200 dark:border-gray-700">
+                Contact
+              </button>
+            </div>
+
+            <div
+              class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+              id="projects">
+              <!-- project cards -->
+            </div>
+          </div>
+
+          <div
+            class="bg-white/3 dark:bg-gray-800 rounded-xl p-4 border border-dashed border-white/3 reveal">
+            <h4 class="font-semibold">Experience</h4>
+            <div id="experience" class="mt-3 space-y-3"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400 reveal">
+        &copy; <span id="year"></span> Abimanyu Okysaputra Rachman
+      </footer>
+    </div>
+
+    <script>
+      const avatarMini = document.getElementById("avatarMini");
+      const zoomOverlay = document.getElementById("zoomOverlay");
+      const zoomImage = document.getElementById("zoomImage");
+
+      // klik untuk zoom fullscreen
+      avatarMini.addEventListener("click", () => {
+        zoomImage.src = avatarMini.querySelector("img").src;
+        zoomOverlay.classList.remove("opacity-0", "pointer-events-none");
+        zoomImage.classList.remove("scale-90");
+        zoomImage.classList.add("scale-100");
+      });
+
+      // klik overlay untuk close
+      zoomOverlay.addEventListener("click", () => {
+        zoomOverlay.classList.add("opacity-0", "pointer-events-none");
+        zoomImage.classList.remove("scale-100");
+        zoomImage.classList.add("scale-90");
+      });
+
+      /***********************
+       * DATA (base)
+       ***********************/
+      const DATA = {
+        owner: {
+          name: "Abimanyu Okysaputra Rachman",
+          role: "Software Engineer • IT Business Analyst at PT. Pelayaran Bahtera Adhiguna",
+          location: "Depok, Indonesia",
+          // tagline:
+          //   "Membangun layanan backend dan arsitektur yang handal untuk skala produksi.",
+          years: 8,
+          stackShort: "Laravel · React · Python",
+          availability: "Open",
+          rate: "Negotiable",
+          github: "iemnothin", // used for GitHub API fetch
+          contacts: [
+            {
+              type: "Email",
+              value: "okysaputraa10@gmail.com",
+              href: "mailto:okysaputraa10@gmail.com",
+            },
+            {
+              type: "GitHub",
+              value: "github.com/iemnothin",
+              href: "https://github.com/iemnothin",
+            },
+            {
+              type: "LinkedIn",
+              value: "linkedin.com/in/abimanyu-okysaputra",
+              href: "https://www.linkedin.com/in/abimanyu-okysaputra/",
+            },
+            {
+              type: "Website",
+              value: "abimanyu.abiila.com",
+              href: "https://abimanyu.abiila.com",
+            },
+          ],
+        },
+        skills: [
+          {
+            name: "Laravel",
+            icon: "https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.17.0/icons/laravel/laravel-original.svg",
+          },
+          {
+            name: "ReactJS",
+            icon: "https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.17.0/icons/react/react-original.svg",
+          },
+          {
+            name: "Python",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+          },
+          {
+            name: "Docker",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+          },
+          {
+            name: "Git",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+          },
+        ],
+        projects: [
+          {
+            title: "Consulting Final Year Project [Doosenku App] ",
+            desc: "Chat, Scheduling, and Monitoring Final Year Project for Students of FMIPA Universitas Pakuan.",
+            tech: ["Laravel", "MySQL", "WebSocket"],
+            link: "https://doosenku.abiila.com",
+          },
+          {
+            title: "Digital Plant Taxonomy WEB GIS Based [Botanica App]",
+            desc: "Plant taxonomy encyclopedia from 4 gardens.",
+            tech: ["Laravel", "MySQL", "OpenStreetMap"],
+            link: "https://botanica.abiila.com",
+          },
+          {
+            title: "Forecasting Dashboard",
+            desc: "Model forecasting dengan Prophet dan FastAPI.",
+            tech: ["Python", "Prophet", "FastAPI"],
+            link: "https://airforecast.abiila.com",
+          },
+        ],
+        experience: [
+          {
+            role: "IT Business Analyst — PT. Pelayaran Bahtera Adhiguna",
+            period: "Januari 2025 — Sekarang",
+            desc: "Menganalisis kebutuhan sistem, memeriksa bug / error yang terjadi pada sistem, melakukan koordinasi dengan klien dan programmer terkait dengan maintenance dan pengembangan aplikasi Planned Management System (PMS) PLN BAg.",
+          },
+          {
+            role: "Freelance Fullstack Developer - ICT FMIPA Universitas Pakuan",
+            period: "Agustus 2024 - Desember 2024",
+            desc: "Pengerjaan aplikasi custom Doosenku / bimbingan skripsi dan praktik lapang untuk mahasiswa FMIPA Universitas Pakuan. Terdapat fitur chat, scheduling, timeline todo, dan timeline penelitian.",
+          },
+          {
+            role: "Entry Data - PT Automata Info Nusantara",
+            period: "Maret 2024 - Juli 2024",
+            desc: "Pengerjaan entry data kapal untuk klien PT Pelayaran Bahtera Adhiguna sebagai klien PT Automata Info Nusantara.",
+          },
+          {
+            role: "Junior Programmer — PT Setiajaya Toyota",
+            period: "Oktober - Desember 2023",
+            desc: "Membangun modul marketing dalam SAP menggunakan Codeigniter 4 dan SQL Server Management Studio (SSMS) di Departemen IT, PT Setiajaya Toyota.",
+          },
+        ],
+      };
+
+      /***********************
+       * RENDERING HELPERS
+       ***********************/
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      function renderHeaderAndMeta() {
+        $("#ownerName").textContent =
+          DATA.owner.name.split(" ")[3] || DATA.owner.name;
+        $("#ownerFull").textContent = DATA.owner.name;
+        $("#ownerSubtitle").textContent = DATA.owner.role;
+        $("#locationChip").textContent = DATA.owner.location;
+        // $("#heroTitle").textContent = "Engineering robust systems that scale";
+        // $("#heroSub").textContent = DATA.owner.tagline;
+        $("#yearsExp").textContent = DATA.owner.years;
+        $("#stackShort").textContent = DATA.owner.stackShort;
+        $("#year").textContent = new Date().getFullYear();
+      }
+
+      function renderContacts() {
+        const root = $("#contacts");
+        root.innerHTML = "";
+        DATA.owner.contacts.forEach((c) => {
+          const a = document.createElement("a");
+          a.className =
+            "flex items-center gap-3 px-3 py-2 rounded-md bg-white/3 dark:bg-white/3 border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition contact-item";
+          a.href = c.href || "#";
+          a.target = "_blank";
+          a.innerHTML = `<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mono text-sm">${c.type[0]}</div><div class="flex-1 text-sm"><div class="font-semibold">${c.type}</div><div class="text-xs text-gray-500 dark:text-gray-400">${c.value}</div></div>`;
+          root.appendChild(a);
+
+          // double click to copy text
+          a.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            const text = c.href || c.value || `${c.type} ${c.value}`;
+            navigator.clipboard &&
+              navigator.clipboard.writeText(text).then(() => {
+                alert(`Copied: ${text}`);
+              });
+          });
+        });
+      }
+
+      function renderAvatar() {
+        const avatarEl = $("#avatar");
+        const photoURL =
+          "https://media.licdn.com/dms/image/v2/D5616AQFqd_HC90vMFQ/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1696686151077?e=1761782400&v=beta&t=xgwvYql4rLqLaCSqnWD4J0tAywS7S9puT5jmbw3Dr7A";
+
+        // jika ingin tetap background gradient di belakang foto:
+        avatarEl.style.backgroundImage = `linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.14)), url('${photoURL}')`;
+        avatarEl.style.backgroundSize = "cover";
+        avatarEl.style.backgroundPosition = "center";
+
+        avatarEl.setAttribute("aria-hidden", "false");
+      }
+
+      function renderSkills() {
+        const root = document.getElementById("skills");
+        root.innerHTML = "";
+        DATA.skills.forEach((skill) => {
+          const el = document.createElement("div");
+          el.className = "flex flex-col items-center gap-1 text-center";
+          el.innerHTML = `
+            <img src="${skill.icon}" alt="${skill.name}" class="skill-icon" />
+            <span class="text-xs text-gray-600 dark:text-gray-300">${skill.name}</span>
+          `;
+          root.appendChild(el);
+        });
+      }
+
+      function renderProjects(list) {
+        const root = $("#projects");
+        root.innerHTML = "";
+        (list || DATA.projects).forEach((p) => {
+          const el = document.createElement("article");
+          el.className =
+            "bg-white/5 dark:bg-white/3 rounded-xl p-4 border border-white/3 card-tilt reveal";
+          el.innerHTML = `<h3 class="font-semibold">${
+            p.title
+          }</h3><p class="text-sm text-gray-600 dark:text-gray-300 mt-2">${
+            p.desc
+          }</p><div class="text-xs mono text-gray-500 mt-3">${(
+            p.tech || []
+          ).join(
+            " · "
+          )}</div><div class="mt-3 flex justify-end gap-2"><a class="px-3 py-1 rounded-md border border-gray-200 dark:border-gray-700 text-xs" href="${
+            p.link || "#"
+          }" target="_blank">Visit</a></div>`;
+          root.appendChild(el);
+
+          // tilt effect: slight rotation based on mouse pos
+          el.addEventListener("mousemove", (ev) => {
+            const r = el.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const dx = ev.clientX - cx;
+            const dy = ev.clientY - cy;
+            const rx = -dy / 30;
+            const ry = dx / 30;
+
+            el.style.transform = `
+              perspective(600px)
+              rotateX(${rx}deg)
+              rotateY(${ry}deg)
+              scale(1.02)
+            `;
+          });
+
+          el.addEventListener("mouseleave", () => {
+            el.style.transform = `
+              perspective(600px)
+              rotateX(0deg)
+              rotateY(0deg)
+              scale(1)
+            `;
+          });
+        });
+      }
+
+      function renderExperience() {
+        const root = $("#experience");
+        root.innerHTML = "";
+        DATA.experience.forEach((e) => {
+          const el = document.createElement("div");
+          el.className =
+            "p-3 rounded-md bg-white/3 dark:bg-gray-800 border border-dashed border-white/6";
+          el.innerHTML = `<div class="font-semibold mono">${e.role} <small class="text-xs text-gray-500 dark:text-gray-400"> — ${e.period}</small></div><div class="text-sm text-gray-600 dark:text-gray-300 mt-1">${e.desc}</div>`;
+          root.appendChild(el);
+        });
+      }
+
+      /***********************
+       * THEME + TOGGLE + GLOW ADAPTIVE + AUTO TIME
+       ***********************/
+      const root = document.documentElement;
+      const themeToggle = $("#themeToggle");
+      const sunIcon = $("#sunIcon");
+      const moonIcon = $("#moonIcon");
+      const glowSun = document.getElementById("glowSun");
+      const glowMoon = document.getElementById("glowMoon");
+      const content = document.getElementById("content") || document.body;
+
+      // determine initial theme:
+      (function initTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark") {
+          root.classList.add("dark");
+          moonIcon.classList.add("icon-hidden");
+          moonIcon.classList.remove("icon-visible");
+          sunIcon.classList.remove("icon-hidden");
+          sunIcon.classList.add("icon-visible");
+        } else if (saved === "light") {
+          root.classList.remove("dark");
+          moonIcon.classList.remove("icon-hidden");
+          moonIcon.classList.add("icon-visible");
+          sunIcon.classList.add("icon-hidden");
+          sunIcon.classList.remove("icon-visible");
+        } else {
+          // no saved preference -> auto by local time OR prefers-color-scheme
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const hour = new Date().getHours();
+          const isNight = hour >= 18 || hour < 6;
+          if (prefersDark || isNight) {
+            root.classList.add("dark");
+            moonIcon.classList.add("icon-hidden");
+            moonIcon.classList.remove("icon-visible");
+            sunIcon.classList.remove("icon-hidden");
+            sunIcon.classList.add("icon-visible");
+          } else {
+            root.classList.remove("dark");
+            moonIcon.classList.remove("icon-hidden");
+            moonIcon.classList.add("icon-visible");
+            sunIcon.classList.add("icon-hidden");
+            sunIcon.classList.remove("icon-visible");
+          }
+        }
+      })();
+
+      function showGlowForMode(isDark) {
+        if (isDark) {
+          glowSun.classList.remove("glow-show");
+          glowMoon.classList.add("glow-show");
+          // moon glow longer
+          setTimeout(() => glowMoon.classList.remove("glow-show"), 1500);
+        } else {
+          glowMoon.classList.remove("glow-show");
+          glowSun.classList.add("glow-show");
+          setTimeout(() => glowSun.classList.remove("glow-show"), 800);
+        }
+      }
+
+      themeToggle.addEventListener("click", () => {
+        // small content scale animation
+        content.classList.add("fade-scale-enter");
+        setTimeout(() => {
+          const nowDark = root.classList.toggle("dark");
+          // store preference
+          localStorage.setItem("theme", nowDark ? "dark" : "light");
+
+          // icons swap
+          if (nowDark) {
+            moonIcon.classList.add("icon-hidden");
+            moonIcon.classList.remove("icon-visible");
+            sunIcon.classList.remove("icon-hidden");
+            sunIcon.classList.add("icon-visible");
+          } else {
+            sunIcon.classList.add("icon-hidden");
+            sunIcon.classList.remove("icon-visible");
+            moonIcon.classList.remove("icon-hidden");
+            moonIcon.classList.add("icon-visible");
+          }
+
+          // glow
+          showGlowForMode(nowDark);
+
+          // logo little wobble
+          const logo = document.querySelector(".logo-anim");
+          if (logo) {
+            logo.style.transform = "rotate(12deg) scale(1.04)";
+            setTimeout(() => (logo.style.transform = ""), 520);
+          }
+
+          // remove scale anim
+          setTimeout(() => content.classList.remove("fade-scale-enter"), 360);
+        }, 60);
+      });
+
+      /***********************
+       * GITHUB: fetch repos (public)
+       ***********************/
+      async function fetchGithubRepos(username) {
+        if (!username) return null;
+        try {
+          const res = await fetch(
+            `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`
+          );
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          const data = await res.json();
+          // filter only public repos
+          const publicRepos = data.filter((r) => r.private === false);
+          // map to our project format
+          return publicRepos
+            .map((r) => ({
+              title: r.name,
+              desc: r.description || "No description",
+              tech: [], // unknown from API
+              repo: r.html_url,
+            }))
+            .slice(0, 4); // limit 8 items
+        } catch (err) {
+          console.warn("GitHub fetch failed:", err);
+          return null;
+        }
+      }
+
+      /***********************
+       * INIT RENDER & BEHAVIORS
+       ***********************/
+      async function init() {
+        renderHeaderAndMeta();
+        renderAvatar();
+        renderContacts();
+        renderSkills();
+        renderExperience();
+        renderProjects();
+
+        // wire openProjects and viewGithub buttons
+        $("#openProjects").addEventListener("click", () => {
+          document
+            .querySelector("#projects")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+        // $("#viewGithub").addEventListener("click", () => {
+        //   window.open(
+        //     DATA.owner.contacts.find((c) => c.type === "GitHub").href,
+        //     "_blank"
+        //   );
+        // });
+        $("#contactBtn").addEventListener("click", () => {
+          window.location.href =
+            "mailto:" +
+            DATA.owner.contacts.find((c) => c.type === "Email").value;
+        });
+
+        // scroll reveal using IntersectionObserver
+        const reveals = document.querySelectorAll(".reveal");
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) en.target.classList.add("show");
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((r) => obs.observe(r));
+
+        // small logo animation loop (subtle)
+        setInterval(() => {
+          const logo = document.querySelector(".logo-anim");
+          if (!logo) return;
+          logo.style.transform = "rotate(-6deg) scale(0.98)";
+          setTimeout(() => (logo.style.transform = ""), 600);
+        }, 8000);
+
+        // slight initial glow based on current theme
+        showGlowForMode(root.classList.contains("dark"));
+      }
+
+      init();
+
+      // accessibility: keyboard toggle (T)
+      document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "t") themeToggle.click();
+      });
+    </script>
+  </body>
+</html>
