@@ -27,7 +27,7 @@ const DATA = {
     location: "Depok, Indonesia",
     // tagline:
     //   "Membangun layanan backend dan arsitektur yang handal untuk skala produksi.",
-    years: 8,
+    years: 3,
     stackShort: "Laravel · React · Python",
     // availability: "Open",
     // rate: "Negotiable",
@@ -57,19 +57,23 @@ const DATA = {
     contacts: [
       {
         name: "Email",
-        icon: "https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.17.0/icons/laravel/laravel-original.svg",
+        icon: "https://cdn.jsdelivr.net/npm/heroicons@2.2.0/24/outline/envelope.svg",
+        link: "mailto:okysaputraa10@gmail.com",
       },
       {
         name: "GitHub",
         icon: "https://raw.githubusercontent.com/devicons/devicon/refs/heads/master/icons/github/github-original.svg",
+        link: "https://github.com/iemnothin/",
       },
       {
         name: "LinkedIn",
         icon: "https://raw.githubusercontent.com/devicons/devicon/refs/heads/master/icons/linkedin/linkedin-original.svg",
+        link: "https://www.linkedin.com/in/abimanyu-okysaputra/",
       },
       {
         name: "Website",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+        icon: "https://cdn.jsdelivr.net/npm/heroicons@2.2.0/24/outline/globe-alt.svg",
+        link: "https://abimanyu.abiila.com",
       },
     ],
   },
@@ -185,7 +189,7 @@ function renderHeaderAndMeta() {
 function renderAvatar() {
   const avatarEl = $("#avatar");
   const photoURL =
-    "https://media.licdn.com/dms/image/v2/D5616AQFqd_HC90vMFQ/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1696686151077?e=1761782400&v=beta&t=xgwvYql4rLqLaCSqnWD4J0tAywS7S9puT5jmbw3Dr7A";
+    "https://media.licdn.com/dms/image/v2/D5616AQFqd_HC90vMFQ/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1696686151077?e=1764201600&v=beta&t=gmKlL8qwk65xwyoD1v-TkmduVSfKpIJ7ZM8UbIA3CiI";
 
   // jika ingin tetap background gradient di belakang foto:
   avatarEl.style.backgroundImage = `linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.14)), url('${photoURL}')`;
@@ -202,8 +206,16 @@ function renderContacts() {
     const el = document.createElement("div");
     el.className = "flex flex-col items-center gap-1 text-center";
     el.innerHTML = `
-      <img src="${contact.icon}" alt="${contact.name}" class="contact-icon" />
-      <span class="text-xs text-gray-600 dark:text-gray-300">${contact.name}</span>
+      <a href="${
+        contact.link || "#"
+      }" target="_blank" class="flex flex-col items-center gap-1 text-center">
+        <img src="${contact.icon}" alt="${
+      contact.name
+    }" class="contact-icon filter dark:invert" />
+        <span class="text-xs text-gray-600 dark:text-gray-300">${
+          contact.name
+        }</span>
+      </a>
     `;
     root.appendChild(el);
   });
