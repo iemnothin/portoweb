@@ -116,7 +116,7 @@ const DATA = {
       title: "Forecasting Dashboard",
       desc: "Model forecasting dengan Prophet dan FastAPI.",
       tech: ["Python", "Prophet", "FastAPI"],
-      link: "https://airforecast.abiila.com",
+      link: "https://airq.abiila.com",
     },
   ],
   experience: [
